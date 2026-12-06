@@ -141,7 +141,7 @@ TEXTOS = {
         "diario": [
             ("2024", "empiezo SMR"),
             ("2026", "termino SMR y empiezo ASIR"),
-            ("2026", "5 PR fusionadas en Microsoft Azure Linux"),
+            ("2026", "6 PR fusionadas en Microsoft Azure Linux"),
             ("ahora", "busco prácticas de sistemas / DevOps"),
         ],
         "stack1": "sistemas",
@@ -171,7 +171,7 @@ TEXTOS = {
         "diario": [
             ("2024", "start SMR (IT systems & networks)"),
             ("2026", "finish SMR, start ASIR"),
-            ("2026", "5 PRs merged into Microsoft Azure Linux"),
+            ("2026", "6 PRs merged into Microsoft Azure Linux"),
             ("now", "looking for a systems / DevOps internship"),
         ],
         "stack1": "systems",
@@ -186,6 +186,7 @@ PRS = [  # de la primera a la última
     ("microsoft/azurelinux", "18984", "fix(publish): close base channel over rpmlint and dpkg-perl deps", 1, 8, 0),
     ("microsoft/azure-linux-dev-tools", "365", "fix(sources): resolve symlinks when computing repo-relative lock paths", 8, 332, 27),
     ("microsoft/azure-linux-dev-tools", "441", "fix(archive): compress gzip repacks with klauspost/compress", 4, 25, 3),
+    ("microsoft/azure-linux-dev-tools", "366", "fix(spec): group patch-add tags with existing Patch tags", 3, 149, 7),
 ]
 
 # Fecha y hora de merge (UTC, tal como la da GitHub); se muestra en hora de Madrid
@@ -195,6 +196,7 @@ PRS_FECHA = {
     "18984": "2026-10-27T15:57:49Z",
     "365": "2026-11-11T18:37:58Z",
     "441": "2026-11-19T21:24:54Z",
+    "366": "2026-12-02T23:37:16Z",
 }
 
 MESES = {
@@ -213,6 +215,10 @@ def fecha_merge(num: str, lang: str) -> str:
 
 # Qué hace cada PR, explicado en corto
 PRS_DESC = {
+    "366": {
+        "es": "Al añadir un parche a un .spec, la línea PatchN acababa al final del preámbulo en vez de junto a los demás Patch. Ahora se coloca tras el último Patch existente, también dentro de condicionales, con sus tests.",
+        "en": "When adding a patch to a .spec file, the PatchN line ended up at the end of the preamble instead of next to the other Patch tags. It now goes after the last existing Patch tag, inside conditionals too, with tests.",
+    },
     "441": {
         "es": "Los .tar.gz que reempaqueta azldev daban un hash distinto según la versión de Go con la que se compilaba, porque el gzip de la librería estándar cambia entre versiones. Lo pasé a klauspost/compress, que ya era dependencia, con un test. Cierra el issue #436.",
         "en": "The .tar.gz files azldev repacks got a different hash depending on the Go version it was built with, because the standard library gzip output changes between releases. I switched it to klauspost/compress, already a dependency, with a test. Closes issue #436.",
