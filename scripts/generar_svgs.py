@@ -31,7 +31,7 @@ CW = 0.6  # ancho de carácter monoespaciado respecto al tamaño de fuente
 # Colores de lenguaje que usa GitHub
 LENGUAJES = {
     "Python": "#3572A5", "Rust": "#dea584", "TypeScript": "#3178c6",
-    "Svelte": "#ff3e00", "C#": "#178600", "GDScript": "#355570",
+    "Svelte": "#ff3e00", "C#": "#178600", "GDScript": "#355570", "Shell": "#89e051",
 }
 
 
@@ -270,12 +270,12 @@ PROYECTOS = [
         "lenguajes": ["C#"],
     },
     {
-        "id": "tambor", "nombre": "last-click-game", "version": "v0.1.0-beta", "extra": "Linux · Windows",
+        "id": "distroforge", "nombre": "distro-forge", "version": "v0.2.2", "extra": "Podman · QEMU",
         "desc": {
-            "es": "El Tambor del Juicio: juego de deducción para la terminal y en Godot.",
-            "en": "El Tambor del Juicio: a deduction game for the terminal and in Godot.",
+            "es": "ISOs live de Debian desde una web: live-build en Podman sin root y prueba de arranque en QEMU.",
+            "en": "Debian live ISOs from a web page: live-build in rootless Podman and a QEMU boot test.",
         },
-        "lenguajes": ["Python", "GDScript"],
+        "lenguajes": ["TypeScript", "Shell"],
     },
 ]
 
