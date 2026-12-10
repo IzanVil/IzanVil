@@ -141,7 +141,7 @@ TEXTOS = {
         "diario": [
             ("2024", "empiezo SMR"),
             ("2026", "termino SMR y empiezo ASIR"),
-            ("2026", "6 PR fusionadas en Microsoft Azure Linux"),
+            ("2026", "7 PR fusionadas en Microsoft Azure Linux"),
             ("ahora", "busco prácticas de sistemas / DevOps"),
         ],
         "stack1": "sistemas",
@@ -171,7 +171,7 @@ TEXTOS = {
         "diario": [
             ("2024", "start SMR (IT systems & networks)"),
             ("2026", "finish SMR, start ASIR"),
-            ("2026", "6 PRs merged into Microsoft Azure Linux"),
+            ("2026", "7 PRs merged into Microsoft Azure Linux"),
             ("now", "looking for a systems / DevOps internship"),
         ],
         "stack1": "systems",
@@ -187,6 +187,7 @@ PRS = [  # de la primera a la última
     ("microsoft/azure-linux-dev-tools", "365", "fix(sources): resolve symlinks when computing repo-relative lock paths", 8, 332, 27),
     ("microsoft/azure-linux-dev-tools", "441", "fix(archive): compress gzip repacks with klauspost/compress", 4, 25, 3),
     ("microsoft/azure-linux-dev-tools", "366", "fix(spec): group patch-add tags with existing Patch tags", 3, 149, 7),
+    ("microsoft/azure-linux-dev-tools", "472", "fix(tmt): keep caller TMT_PLUGINS in virtual test runs", 2, 29, 2),
 ]
 
 # Fecha y hora de merge (UTC, tal como la da GitHub); se muestra en hora de Madrid
@@ -197,6 +198,7 @@ PRS_FECHA = {
     "365": "2026-11-11T18:37:58Z",
     "441": "2026-11-19T21:24:54Z",
     "366": "2026-12-02T23:37:16Z",
+    "472": "2026-12-09T19:25:57Z",
 }
 
 MESES = {
@@ -215,6 +217,10 @@ def fecha_merge(num: str, lang: str) -> str:
 
 # Qué hace cada PR, explicado en corto
 PRS_DESC = {
+    "472": {
+        "es": "En las pruebas en máquina virtual, azldev sobrescribía TMT_PLUGINS con su propia carpeta y tmt dejaba de cargar sin avisar los plugins de quien lo ejecutaba. Ahora pone primero la suya y añade detrás las que ya había, con un test. Cierra el issue #467.",
+        "en": "In virtual test runs, azldev overwrote TMT_PLUGINS with its own directory, so tmt silently stopped loading the caller's plugins. It now puts its directory first and appends the inherited ones, with a test. Closes issue #467.",
+    },
     "366": {
         "es": "Al añadir un parche a un .spec, la línea PatchN acababa al final del preámbulo en vez de junto a los demás Patch. Ahora se coloca tras el último Patch existente, también dentro de condicionales, con sus tests.",
         "en": "When adding a patch to a .spec file, the PatchN line ended up at the end of the preamble instead of next to the other Patch tags. It now goes after the last existing Patch tag, inside conditionals too, with tests.",
