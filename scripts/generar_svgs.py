@@ -144,8 +144,9 @@ TEXTOS = {
             ("2026", "7 PR fusionadas en Microsoft Azure Linux"),
             ("ahora", "busco prácticas de sistemas / DevOps"),
         ],
-        "stack1": "sistemas",
-        "stack2": "desarrollo",
+        "stack1": "sistemas y redes",
+        "stack2": "automatización y servicios",
+        "stack3": "desarrollo",
     },
     "en": {
         "alt_cab": "Terminal: Izan Vílchez, sysadmin student in Madrid. Looking for a systems / DevOps internship.",
@@ -174,8 +175,9 @@ TEXTOS = {
             ("2026", "7 PRs merged into Microsoft Azure Linux"),
             ("now", "looking for a systems / DevOps internship"),
         ],
-        "stack1": "systems",
-        "stack2": "development",
+        "stack1": "systems & networking",
+        "stack2": "automation & services",
+        "stack3": "development",
     },
 }
 
@@ -291,14 +293,21 @@ PROYECTOS = [
     },
 ]
 
-STACK_SISTEMAS = [
-    ("linux", "Linux"), ("debian", "Debian"), ("fedora", "Fedora"), ("proxmox", "Proxmox"),
-    ("docker", "Docker"), ("gnubash", "Bash"), ("git", "Git"), ("githubactions", "Actions"),
-    ("cloudflare", "Cloudflare"), ("apache", "Apache"), ("mariadb", "MariaDB"), ("cisco", "Cisco"),
-]
-STACK_DESARROLLO = [
-    ("python", "Python"), ("rust", "Rust"), ("typescript", "TypeScript"), ("svelte", "Svelte"),
-    ("tauri", "Tauri"), ("godotengine", "Godot"), ("unity", "Unity"), ("claudecode", "Claude Code"),
+# Logos de Simple Icons (CC0). Active Directory no tiene logo: se usa un árbol de directorio propio.
+STACK = [
+    ("stack1", [
+        ("windows", "Windows Server"), ("arbol", "Active Directory"), ("microsoftoffice", "Microsoft 365"),
+        ("vmware", "VMware"), ("proxmox", "Proxmox"), ("linux", "Linux"), ("debian", "Debian"),
+        ("fedora", "Fedora"), ("cisco", "Cisco"),
+    ]),
+    ("stack2", [
+        ("gnubash", "Bash"), ("docker", "Docker"), ("git", "Git"), ("githubactions", "GitHub Actions"),
+        ("cloudflare", "Cloudflare"), ("apache", "Apache"), ("mariadb", "MariaDB"),
+    ]),
+    ("stack3", [
+        ("python", "Python"), ("typescript", "TypeScript"), ("rust", "Rust"), ("godotengine", "Godot"),
+        ("unity", "Unity"), ("claudecode", "Claude Code"),
+    ]),
 ]
 
 def icono(slug: str, x: float, y: float, tam: float, color: str) -> str:
@@ -381,25 +390,28 @@ def tarjeta(p: dict, lang: str, ancha: bool = False) -> str:
 def stack(lang: str) -> str:
     T = TEXTOS[lang]
     w = 1000
-    tile, gap = 64, 14
-    h = 32 + 2 * (26 + tile + 26) + 30
+    tile, paso = 60, 96          # tamaño del cuadro y distancia entre logos
+    alto_fila = 22 + tile + 24 + 18
+    h = 32 + 30 + alto_fila * len(STACK) + 6
     partes = [terminal(w, h, "~/stack")]
 
     def fila(items, y, etiqueta):
-        total = len(items) * tile + (len(items) - 1) * gap
+        total = (len(items) - 1) * paso + tile
         x = (w - total) / 2
         out = [f'<text x="{x:.1f}" y="{y}" font-family="{MONO}" font-size="12.5" fill="{TENUE}"># {e(etiqueta)}</text>']
         y += 12
         for slug, nombre in items:
             out.append(f'<rect x="{x:.1f}" y="{y}" width="{tile}" height="{tile}" rx="8" fill="#141414" stroke="{BORDE}"/>')
-            out.append(icono(slug, x + 16, y + 10, 32, "#e2e2e2"))
-            out.append(f'<text x="{x + tile/2:.1f}" y="{y + tile - 8}" text-anchor="middle" font-family="{SANS}" font-size="10.5" fill="{GRIS}">{e(nombre)}</text>')
-            x += tile + gap
+            out.append(icono(slug, x + 14, y + 14, 32, "#e2e2e2"))
+            out.append(f'<text x="{x + tile/2:.1f}" y="{y + tile + 18}" text-anchor="middle" font-family="{SANS}" font-size="11" fill="{GRIS}">{e(nombre)}</text>')
+            x += paso
         return "".join(out)
 
-    partes.append(fila(STACK_SISTEMAS, 66, T["stack1"]))
-    partes.append(fila(STACK_DESARROLLO, 66 + 26 + tile + 26, T["stack2"]))
-    nombres = ", ".join(n for _, n in STACK_SISTEMAS + STACK_DESARROLLO)
+    y = 66
+    for clave, items in STACK:
+        partes.append(fila(items, y, T[clave]))
+        y += alto_fila
+    nombres = ", ".join(n for _, items in STACK for _, n in items)
     return svg(w, h, "".join(partes), f"Stack: {nombres}")
 
 
