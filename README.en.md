@@ -3,7 +3,7 @@
 <img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/cabecera.en.svg?v=7" width="100%" alt="izan@fedora:~$ cat about-me.txt — Izan Vílchez, sysadmin student in Madrid. Looking for a systems / DevOps internship."/>
 
 <a href="https://miportfolio.i-vilches.workers.dev"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/boton-portfolio.svg?v=7" height="34" alt="Portfolio"/></a>&nbsp;
-<a href="https://www.linkedin.com/in/izan-v%C3%ADlchez-629187414"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/boton-linkedin.svg?v=7" height="34" alt="LinkedIn"/></a>&nbsp;
+<a href="https://www.linkedin.com/in/izanvilchez"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/boton-linkedin.svg?v=7" height="34" alt="LinkedIn"/></a>&nbsp;
 <a href="mailto:izanvilchez6@gmail.com"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/boton-email.svg?v=7" height="34" alt="Email"/></a>
 
 <sub><a href="https://github.com/IzanVil">Español</a> · <b>English</b></sub>
