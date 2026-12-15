@@ -40,7 +40,7 @@ Try them: [RippleRack on PyPI](https://pypi.org/project/ripplerack/) · [datasem
 
 ## Stack
 
-<img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/stack.en.svg?v=7" width="100%" alt="Linux, Debian, Fedora, Proxmox, Docker, Bash, Git, GitHub Actions, Cloudflare, Apache, MariaDB, Cisco, Python, Rust, TypeScript, Svelte, Tauri, Godot, Unity, Claude Code"/>
+<img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/stack.en.svg?v=8" width="100%" alt="Windows Server, Active Directory, Microsoft 365, VMware, Proxmox, Linux, Debian, Fedora, Cisco, Bash, Docker, Git, GitHub Actions, Cloudflare, Apache, MariaDB, Python, TypeScript, Rust, Godot, Unity, Claude Code"/>
 
 ## Activity
 
