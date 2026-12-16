@@ -251,7 +251,7 @@ PRS_DESC = {
 
 PROYECTOS = [
     {
-        "id": "ripplerack", "nombre": "RippleRack", "version": "v0.2.4", "extra": "PyPI",
+        "id": "ripplerack", "nombre": "RippleRack", "repo": "RippleRack", "version": "v0.2.7", "extra": "PyPI",
         "desc": {
             "es": "Simulador local de centros de datos y pipelines de datos. Describes racks, servidores y servicios en un YAML y te dice qué se rompe si cambias algo: un esquema, la carga o un servidor caído.",
             "en": "Local simulator for datacenters and data pipelines. You describe racks, servers and services in one YAML file and it tells you what breaks when something changes: a schema, the load or a server going down.",
@@ -259,7 +259,7 @@ PROYECTOS = [
         "lenguajes": ["Python"],
     },
     {
-        "id": "datasemver", "nombre": "datasemver", "version": "v0.8.2", "extra": "PyPI · Action",
+        "id": "datasemver", "nombre": "datasemver", "repo": "datasemver", "version": "v0.8.2", "extra": "PyPI · Action",
         "desc": {
             "es": "Compara dos versiones de un dataset y te dice si el cambio es patch, minor o breaking.",
             "en": "Compares two versions of a dataset and tells you if the change is a patch, minor or breaking.",
@@ -267,7 +267,7 @@ PROYECTOS = [
         "lenguajes": ["Python"],
     },
     {
-        "id": "mosaic", "nombre": "mosaic", "version": "v0.3.0", "extra": "Linux · Win · macOS",
+        "id": "mosaic", "nombre": "mosaic", "repo": "mosaic", "version": "v0.5.0", "extra": "Linux · Win · macOS",
         "desc": {
             "es": "App de escritorio para ver todos mis proyectos y su estado de Git de un vistazo.",
             "en": "Desktop app to see all my projects and their Git status at a glance.",
@@ -284,7 +284,7 @@ PROYECTOS = [
         "lenguajes": ["C#"],
     },
     {
-        "id": "distroforge", "nombre": "distro-forge", "version": "v0.2.2", "extra": "Podman · QEMU",
+        "id": "distroforge", "nombre": "distro-forge", "repo": "distro-forge", "version": "v0.2.3", "extra": "Podman · QEMU",
         "desc": {
             "es": "ISOs live de Debian desde una web: live-build en Podman sin root y prueba de arranque en QEMU.",
             "en": "Debian live ISOs from a web page: live-build in rootless Podman and a QEMU boot test.",
@@ -583,7 +583,50 @@ def systemctl(lang: str) -> str:
     return svg(w, h, "".join(partes), f"systemctl status izan — {T['servicio']}")
 
 
+def ultima_version(repo: str, por_defecto: str) -> str:
+    """Última etiqueta vX.Y.Z del repo en GitHub. Si no se puede leer, deja la que hay escrita."""
+    import re
+    import subprocess
+    try:
+        salida = subprocess.run(
+            ["git", "ls-remote", "--tags", "--refs", f"https://github.com/IzanVil/{repo}"],
+            capture_output=True, text=True, timeout=60, check=True,
+        ).stdout
+    except Exception:
+        return por_defecto
+    versiones = []
+    for linea in salida.splitlines():
+        etiqueta = linea.rsplit("/", 1)[-1]
+        m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", etiqueta)
+        if m:
+            versiones.append((tuple(int(x) for x in m.groups()), etiqueta))
+    return max(versiones)[1] if versiones else por_defecto
+
+
+def actualizar_versiones_readme() -> None:
+    """Pone en cada imagen del README ?v=<huella del SVG>: si el SVG cambia, GitHub no puede servir la copia vieja."""
+    import hashlib
+    import re
+    for nombre in ("README.md", "README.en.md"):
+        ruta = RAIZ / nombre
+        texto = ruta.read_text(encoding="utf-8")
+
+        def huella(m: "re.Match[str]") -> str:
+            svg_ruta = OUT / m.group(2)
+            if not svg_ruta.exists():
+                return m.group(0)
+            h = hashlib.sha1(svg_ruta.read_bytes()).hexdigest()[:8]
+            return f"{m.group(1)}{m.group(2)}?v={h}"
+
+        nuevo = re.sub(r"(https://raw\.githubusercontent\.com/IzanVil/IzanVil/main/assets/)([^\s\"?]+\.svg)(?:\?v=[0-9a-z]+)?", huella, texto)
+        if nuevo != texto:
+            ruta.write_text(nuevo, encoding="utf-8")
+
+
 def main() -> None:
+    for p in PROYECTOS:
+        if p.get("repo"):
+            p["version"] = ultima_version(p["repo"], p["version"])
     OUT.mkdir(exist_ok=True)
     for viejo in OUT.glob("*.svg"):
         viejo.unlink()
@@ -598,6 +641,7 @@ def main() -> None:
         (OUT / f"stack.{lang}.svg").write_text(stack(lang), encoding="utf-8")
         for i, p in enumerate(PROYECTOS):
             (OUT / f"proyecto-{p['id']}.{lang}.svg").write_text(tarjeta(p, lang, ancha=(i == 0)), encoding="utf-8")
+    actualizar_versiones_readme()
     print("SVG generados en", OUT)
 
 

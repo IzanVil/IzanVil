@@ -1,0 +1,33 @@
+name: Actualizar tarjetas del perfil
+
+# Una vez al día vuelve a generar los SVG con la última versión de cada proyecto.
+# Si algo cambia, hace commit en main con el SVG nuevo y su ?v= actualizado en los README.
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch: # para lanzarla a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar los SVG
+        run: python3 scripts/generar_svgs.py
+
+      - name: Subir los cambios, si hay
+        run: |
+          if git diff --quiet; then
+            echo "Todo al día, no hay nada que subir."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets README.md README.en.md
+          git commit -m "Actualizar versiones de los proyectos"
+          git push
