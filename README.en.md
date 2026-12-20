@@ -15,7 +15,7 @@
 <a href="https://github.com/IzanVil/RippleRack"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-ripplerack.en.svg?v=4237b0dc" width="100%" alt="RippleRack"/></a>
 
 <a href="https://github.com/IzanVil/datasemver"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-datasemver.en.svg?v=0fa6f04c" width="49%" alt="datasemver"/></a>
-<a href="https://github.com/IzanVil/mosaic"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-mosaic.en.svg?v=ed423dea" width="49%" alt="mosaic"/></a>
+<a href="https://github.com/IzanVil/mosaic"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-mosaic.en.svg?v=32b724d8" width="49%" alt="mosaic"/></a>
 <a href="https://github.com/IzanVil/rack-and-ruin"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-uptime.en.svg?v=8837e81b" width="49%" alt="UPTIME"/></a>
 <a href="https://github.com/IzanVil/distro-forge"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-distroforge.en.svg?v=a5f3aa7d" width="49%" alt="Distro Forge"/></a>
 
