@@ -124,7 +124,7 @@ TEXTOS = {
             "Izan Vílchez. Estudio ASIR en Madrid, después de sacarme SMR.",
             "Aprendo montando cosas que se puedan usar de verdad: simuladores,",
             "herramientas de datos y algún juego.",
-            "Ahora mismo busco prácticas de sistemas / DevOps.",
+            "Busco prácticas de sistemas / DevOps para el próximo curso, en Madrid o en remoto.",
         ],
         "azure_titulo": "Contribuciones a Microsoft Azure Linux",
         "azure_sub": "{n} pull requests fusionadas · {f} archivos",
@@ -142,8 +142,9 @@ TEXTOS = {
             ("2024", "empiezo SMR"),
             ("2026", "termino SMR y empiezo ASIR"),
             ("2026", "7 PR fusionadas en Microsoft Azure Linux"),
-            ("ahora", "busco prácticas de sistemas / DevOps"),
+            ("ahora", "busco prácticas de sistemas / DevOps (Madrid o remoto)"),
         ],
+        "idiomas": ("Idiomas", "español (nativo) · inglés (B2)"),
         "stack1": "sistemas y redes",
         "stack2": "automatización y servicios",
         "stack3": "desarrollo",
@@ -155,7 +156,7 @@ TEXTOS = {
             "Izan Vílchez. I study network systems administration (ASIR)",
             "in Madrid. I learn by building things people can actually use:",
             "simulators, data tools and the odd game.",
-            "Right now I'm looking for a systems / DevOps internship.",
+            "Looking for a systems / DevOps internship next school year, in Madrid or remote.",
         ],
         "azure_titulo": "Contributions to Microsoft Azure Linux",
         "azure_sub": "{n} merged pull requests · {f} files",
@@ -173,8 +174,9 @@ TEXTOS = {
             ("2024", "start SMR (IT systems & networks)"),
             ("2026", "finish SMR, start ASIR"),
             ("2026", "7 PRs merged into Microsoft Azure Linux"),
-            ("now", "looking for a systems / DevOps internship"),
+            ("now", "looking for a systems / DevOps internship (Madrid or remote)"),
         ],
+        "idiomas": ("Languages", "Spanish (native) · English (B2)"),
         "stack1": "systems & networking",
         "stack2": "automation & services",
         "stack3": "development",
@@ -224,8 +226,8 @@ PRS_DESC = {
         "en": "In virtual test runs, azldev overwrote TMT_PLUGINS with its own directory, so tmt silently stopped loading the caller's plugins. It now puts its directory first and appends the inherited ones, with a test. Closes issue #467.",
     },
     "366": {
-        "es": "Al añadir un parche a un .spec, la línea PatchN acababa al final del preámbulo en vez de junto a los demás Patch. Ahora se coloca tras el último Patch existente, también dentro de condicionales, con sus tests.",
-        "en": "When adding a patch to a .spec file, the PatchN line ended up at the end of the preamble instead of next to the other Patch tags. It now goes after the last existing Patch tag, inside conditionals too, with tests.",
+        "es": "Al añadir un parche a un .spec, la línea PatchN acababa al final del preámbulo en vez de junto a los demás Patch. Ahora se coloca tras el último Patch existente, también dentro de condicionales, con sus tests. Cierra el issue #284.",
+        "en": "When adding a patch to a .spec file, the PatchN line ended up at the end of the preamble instead of next to the other Patch tags. It now goes after the last existing Patch tag, inside conditionals too, with tests. Closes issue #284.",
     },
     "441": {
         "es": "Los .tar.gz que reempaqueta azldev daban un hash distinto según la versión de Go con la que se compilaba, porque el gzip de la librería estándar cambia entre versiones. Lo pasé a klauspost/compress, que ya era dependencia, con un test. Cierra el issue #436.",
@@ -244,8 +246,8 @@ PRS_DESC = {
         "en": "The base publish channel was missing dependencies. I added the packages it needs and moved devscripts to sdk so perl and dpkg-dev stay out.",
     },
     "392": {
-        "es": "Documenté cómo cambiar, a nivel de usuario, las carpetas de salida de un proyecto, en la guía del sistema de configuración y en la referencia.",
-        "en": "Documented how to override a project's output directories at user level, in the config system guide and in the reference.",
+        "es": "Documenté cómo cambiar, a nivel de usuario, las carpetas de salida de un proyecto, en la guía del sistema de configuración y en la referencia. Responde a la petición #23.",
+        "en": "Documented how to override a project's output directories at user level, in the config system guide and in the reference. Answers request #23.",
     },
 }
 
@@ -298,14 +300,14 @@ STACK = [
     ("stack1", [
         ("windows", "Windows Server"), ("arbol", "Active Directory"), ("microsoftoffice", "Microsoft 365"),
         ("vmware", "VMware"), ("proxmox", "Proxmox"), ("linux", "Linux"), ("debian", "Debian"),
-        ("fedora", "Fedora"), ("cisco", "Cisco"),
+        ("fedora", "Fedora"), ("qemu", "QEMU"), ("cisco", "Cisco"),
     ]),
     ("stack2", [
-        ("gnubash", "Bash"), ("docker", "Docker"), ("git", "Git"), ("githubactions", "GitHub Actions"),
+        ("gnubash", "Bash"), ("powershell", "PowerShell"), ("docker", "Docker"), ("podman", "Podman"), ("git", "Git"), ("githubactions", "GitHub Actions"),
         ("cloudflare", "Cloudflare"), ("apache", "Apache"), ("mariadb", "MariaDB"),
     ]),
     ("stack3", [
-        ("python", "Python"), ("typescript", "TypeScript"), ("rust", "Rust"), ("godotengine", "Godot"),
+        ("python", "Python"), ("go", "Go"), ("typescript", "TypeScript"), ("rust", "Rust"), ("godotengine", "Godot"),
         ("unity", "Unity"), ("claudecode", "Claude Code"),
     ]),
 ]
@@ -529,7 +531,7 @@ def systemctl(lang: str) -> str:
     c = fs * CW
     x0 = 28
     xk = x0 + 2 * c           # columna de claves alineadas a la derecha
-    filas = 5 + len(T["modulos"]) + 1 + len(T["diario"])
+    filas = 6 + len(T["modulos"]) + 1 + len(T["diario"])
     h = 32 + 44 + lh * filas + 42
     p, xc = prompt(x0, 62, fs)
     partes = [
@@ -555,10 +557,12 @@ def systemctl(lang: str) -> str:
     y += lh
     partes.append(campo("Docs", "https://miportfolio.i-vilches.workers.dev", y))
     y += lh
+    partes.append(campo(T["idiomas"][0], e(T["idiomas"][1]), y))
+    y += lh
     copiloto = "Copiloto" if lang == "es" else "Copilot"
     partes.append(
         f'<text x="{xk + 10*c:.1f}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="{fs}" fill="{TENUE}">{copiloto}:</text>'
-        f'<text x="{xk + 11.5*c:.1f}" y="{y}" font-family="{MONO}" font-size="{fs}" fill="{TENUE}">Claude Code</text>'
+        f'<text x="{xk + 11.5*c:.1f}" y="{y}" font-family="{MONO}" font-size="{fs}" fill="{TENUE}">Claude Code · GitHub Copilot</text>'
     )
     y += lh
     partes.append(campo("CGroup", "/asir.slice/izan.service", y))
