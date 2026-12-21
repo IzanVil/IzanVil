@@ -17,7 +17,7 @@
 <a href="https://github.com/IzanVil/datasemver"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-datasemver.en.svg?v=0fa6f04c" width="49%" alt="datasemver"/></a>
 <a href="https://github.com/IzanVil/mosaic"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-mosaic.en.svg?v=32b724d8" width="49%" alt="mosaic"/></a>
 <a href="https://github.com/IzanVil/rack-and-ruin"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-uptime.en.svg?v=8837e81b" width="49%" alt="UPTIME"/></a>
-<a href="https://github.com/IzanVil/distro-forge"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-distroforge.en.svg?v=a5f3aa7d" width="49%" alt="Distro Forge"/></a>
+<a href="https://github.com/IzanVil/distro-forge"><img src="https://raw.githubusercontent.com/IzanVil/IzanVil/main/assets/proyecto-distroforge.en.svg?v=7445e874" width="49%" alt="Distro Forge"/></a>
 
 Try them: [RippleRack on PyPI](https://pypi.org/project/ripplerack/) · [datasemver on PyPI](https://pypi.org/project/datasemver/) · [Mosaic downloads](https://mosaic-app.i-vilches.workers.dev) · [UPTIME in the browser](https://izanvil.github.io/rack-and-ruin/) · [Distro Forge source and setup](https://github.com/IzanVil/distro-forge)
 
